@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Twitter'da Ne Kadar Aktifsin? | X Testi</title>
+  <meta name="description" content="2026 X gündemini ne kadar takip ettin? 20 soruda kendini test et!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1d9bf0; --blue-dark: #087ac1; --ink: #0f1419; --muted: #536471;
+      --line: #e6ecf0; --bg: #f5f8fa; --white: #fff; --green: #00a36c;
+      --red: #e5484d; --shadow: 0 14px 45px rgba(15, 20, 25, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button { font: inherit; }
+    .site-header { height: 68px; padding: 0 max(20px, calc((100% - 1040px)/2)); display:flex;
+      align-items:center; justify-content:space-between; background:rgba(255,255,255,.94);
+      border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:-.5px; }
+    .brand-mark { width:39px; height:39px; border-radius:13px; display:grid; place-items:center;
+      background:var(--ink); color:#fff; font-size:23px; }
+    .header-note { color:var(--muted); font-size:12px; font-weight:700; }
+    main { width:min(100% - 28px, 720px); margin:38px auto 28px; }
+    .card { background:var(--white); border:1px solid var(--line); border-radius:25px; padding:clamp(22px,5vw,42px); box-shadow:var(--shadow); }
+    .hidden { display:none !important; }
+    .eyebrow { display:inline-flex; align-items:center; gap:7px; color:var(--blue-dark); background:#e8f5fd;
+      padding:8px 12px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; }
+    .hero { text-align:center; }
+    .hero-art { width:92px; height:92px; margin:8px auto 23px; display:grid; place-items:center;
+      border-radius:28px; background:linear-gradient(135deg,#dff2ff,#f0f8ff); font-size:49px; }
+    h1 { margin:17px 0 12px; font-size:clamp(29px,6vw,43px); line-height:1.12; letter-spacing:-1.8px; }
+    h1 span { color:var(--blue); }
+    .hero-copy { max-width:510px; margin:0 auto 23px; color:var(--muted); font-size:15px; line-height:1.8; }
+    .stats-row { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:22px 0 27px; }
+    .stat-pill { padding:9px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:12px; font-weight:700; }
+    .stat-pill strong { color:var(--ink); }
+    .primary-btn,.secondary-btn { min-height:50px; border:0; border-radius:999px; padding:0 23px; cursor:pointer;
+      font-weight:800; transition:transform .18s,background .18s; }
+    .primary-btn { background:var(--blue); color:white; }
+    .primary-btn:hover { background:var(--blue-dark); transform:translateY(-1px); }
+    .secondary-btn { background:#fff; border:1px solid var(--line); color:var(--ink); }
+    .start-btn { width:min(100%,380px); }
+    .tiny-note { color:#8899a6; font-size:11px; line-height:1.6; margin:18px auto 0; max-width:490px; }
+    .quiz-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; font-size:12px; font-weight:800; }
+    .question-number { color:var(--blue-dark); }
+    .progress-label { color:var(--muted); }
+    .progress-track { height:9px; width:100%; overflow:hidden; background:#e8f2f8; border-radius:99px; margin-bottom:28px; }
+    .progress-fill { height:100%; width:5%; border-radius:99px; background:linear-gradient(90deg,#1d9bf0,#62c3ff); transition:width .25s ease; }
+    .question-kicker { color:var(--muted); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; margin-bottom:10px; }
+    .question-title { font-size:clamp(20px,4.2vw,27px); line-height:1.45; letter-spacing:-.7px; margin:0 0 18px; }
+    .visual-card { display:flex; align-items:center; justify-content:center; gap:14px; min-height:116px; margin:0 0 20px;
+      padding:16px; border-radius:18px; background:linear-gradient(120deg,#e8f5fd,#f7fbff); border:1px solid #d9efff; }
+    .visual-emoji { font-size:54px; line-height:1; filter:drop-shadow(0 5px 4px rgba(0,0,0,.08)); }
+    .visual-caption { color:#35617d; font-size:12px; font-weight:700; line-height:1.5; max-width:230px; }
+    .answers { display:grid; gap:10px; }
+    .answer { display:flex; align-items:flex-start; gap:12px; width:100%; min-height:57px; text-align:left; padding:15px;
+      background:#fff; border:1.5px solid var(--line); border-radius:15px; color:var(--ink); cursor:pointer;
+      font-size:14px; line-height:1.5; transition:border-color .15s,background .15s,transform .15s; }
+    .answer:hover { border-color:#8bcdf7; background:#f7fcff; }
+    .answer:focus-visible,.primary-btn:focus-visible,.secondary-btn:focus-visible { outline:3px solid #9bd8ff; outline-offset:2px; }
+    .answer.selected { border-color:var(--blue); background:#edf8ff; }
+    .answer-letter { flex:0 0 27px; width:27px; height:27px; display:grid; place-items:center; border-radius:9px;
+      background:#f0f3f5; color:#536471; font-size:12px; font-weight:900; }
+    .answer.selected .answer-letter { background:var(--blue); color:#fff; }
+    .answer-text { padding-top:3px; }
+    .nav-row { display:flex; justify-content:space-between; gap:12px; margin-top:24px; }
+    .nav-row button { min-width:120px; }
+    .feedback { min-height:21px; margin-top:12px; color:var(--red); font-size:12px; font-weight:700; }
+    .result-wrap { text-align:center; }
+    .result-share-card { padding:25px 18px; border-radius:22px; border:1px solid #dceef9;
+      background:radial-gradient(circle at top right,#e0f4ff 0,transparent 42%),linear-gradient(145deg,#fff,#f7fbff); }
+    .result-icon { width:84px; height:84px; margin:0 auto 15px; display:grid; place-items:center; border-radius:26px; background:#e8f5fd; font-size:43px; }
+    .result-title { margin:0 0 8px; font-size:clamp(25px,5vw,34px); letter-spacing:-1px; }
+    .result-tagline { color:var(--muted); font-size:13px; line-height:1.65; }
+    .score-display { margin:22px auto 16px; display:flex; align-items:baseline; justify-content:center; gap:5px; }
+    .score-number { color:var(--blue-dark); font-size:58px; line-height:1; font-weight:900; letter-spacing:-3px; }
+    .score-outof { color:var(--muted); font-weight:800; font-size:14px; }
+    .result-description { margin:16px auto 0; max-width:500px; color:#35434d; font-size:14px; line-height:1.8; }
+    .correct-count { display:inline-flex; margin-top:16px; padding:9px 13px; border-radius:999px; background:#e8f8f1; color:#08784f; font-size:12px; font-weight:800; }
+    .global-count { margin:17px auto 0; color:var(--muted); font-size:12px; font-weight:700; }
+    .result-actions { display:grid; gap:10px; margin-top:18px; }
+    .result-actions button { width:100%; }
+    .fine-print { color:#8b9aa5; font-size:10px; line-height:1.6; margin:18px auto 0; max-width:520px; }
+    footer { text-align:center; padding:8px 18px 28px; color:#91a0aa; font-size:11px; line-height:1.7; }
+    @media (max-width:560px) {
+      .site-header { height:60px; padding:0 16px; }
+      .header-note { font-size:10px; }
+      main { width:calc(100% - 20px); margin:18px auto 20px; }
+      .card { border-radius:21px; padding:22px 17px; }
+      .hero-art { width:78px; height:78px; font-size:42px; border-radius:24px; margin-top:2px; }
+      .hero-copy { font-size:13px; }
+      .stat-pill { font-size:11px; padding:8px 10px; }
+      .question-title { font-size:20px; }
+      .answer { padding:13px 12px; font-size:13px; min-height:54px; }
+      .nav-row button { min-width:0; flex:1; padding:0 14px; }
+      .visual-card { min-height:96px; }
+      .visual-emoji { font-size:45px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><div class="brand-mark">𝕏</div><span>Twitter Dili ve Edebiyatı Testi</span></div>
+    <div class="header-note">2026 timeline hafızan ne durumda?</div>
+  </header>
+
+  <main>
+    <div class="card">
+      <section id="startScreen" class="hero">
+        <div class="hero-art">𝕏</div>
+        <div class="eyebrow">✦ 2026 Özel Testi</div>
+        <h1>Twitter'da Ne Kadar <span>Aktifsin?</span></h1>
+        <p class="hero-copy">Bir yılda kaç olayı kaçırdın, kaç meme'i ezberledin? 2026'nın X gündemini ne kadar yakından takip ettiğini 20 soruda test et. Bakalım timeline seni tanıyor mu?</p>
+        <div class="stats-row">
+          <div class="stat-pill">✦ <strong>20</strong> soru</div>
+          <div class="stat-pill">◷ <strong>3-5</strong> dakika</div>
+         <!-- <div class="stat-pill">🎯 <strong>4</strong> seçenek</div> -->
+        </div>
+        <button class="primary-btn start-btn" onclick="startTest()">Teste başla <span aria-hidden="true">→</span></button>
+        <div class="global-count" id="startCount">👥 Testi çözenler yükleniyor…</div>
+        <p class="tiny-note">Bu test eğlence amaçlıdır.</p>
+      </section>
+
+      <section id="quizScreen" class="hidden">
+        <div class="quiz-head">
+          <span class="question-number" id="questionNumber">SORU 1 / 20</span>
+          <span class="progress-label" id="percentage">%5 TAMAMLANDI</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+        <div class="question-kicker">Timeline hafıza kontrolü</div>
+        <h2 class="question-title" id="questionText"></h2>
+        <div id="visualArea"></div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="nav-row">
+          <button class="secondary-btn" id="prevBtn" onclick="previousQuestion()">← Geri</button>
+          <button class="primary-btn" id="nextBtn" onclick="nextQuestion()">Sonraki →</button>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="result-wrap hidden">
+        <div id="shareCard" class="result-share-card">
+          <div class="eyebrow">✦ Twitter Gündem Testi 2026</div>
+          <div class="result-icon" id="resultIcon">🏆</div>
+          <h2 class="result-title" id="resultTitle">Sonucun</h2>
+          <div class="result-tagline" id="resultTagline">Timeline hafızan konuştu.</div>
+          <div class="score-display"><span class="score-number" id="scoreText">0</span><span class="score-outof">/ 100</span></div>
+          <div class="correct-count" id="correctCount">0 / 20 doğru cevap</div>
+          <p class="result-description" id="resultDescription"></p>
+          <div class="fine-print">Bu sonuç eğlence amaçlıdır. X/Twitter ile bağlantılı değildir.</div>
+        </div>
+        <div class="global-count" id="resultCount">👥 Testi çözen kişi sayısı yükleniyor…</div>
+        <div class="result-actions">
+          <button class="primary-btn" onclick="downloadResult()">📸 Sonuç görselini indir</button>
+          <button class="secondary-btn" onclick="shareResult()">↗ Sonucumu paylaş</button>
+          <button class="secondary-btn" onclick="restartTest()">Testi yeniden çöz</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>© 2026 X Gündem Testi · Bağımsız, eğlence amaçlı bir testtir; X/Twitter tarafından hazırlanmış veya onaylanmış değildir.</footer>
+
+  <!-- PNG görseli oluşturmak için kullanılan küçük kütüphane -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <!-- Gerçek ortak katılımcı sayısı için Supabase istemcisi -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    /*
+      KATILIMCI SAYACI KURULUMU:
+      Supabase projesi oluşturduktan sonra aşağıdaki iki boş değeri doldur.
+      Supabase SQL Editor'de çalıştırılacak SQL kodu, bu dosyanın kurulum notlarında verilecek.
+      Bu alanlara service_role anahtarı kesinlikle yazma; yalnızca publishable/anon anahtarı kullan.
+    */
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+
+    const questions = [
+      { q:"Tek bir şikayet tweetiyle 15 milyondan fazla görüntülenme alarak markaların ve işletmelerin korkulu rüyası haline gelen kullanıcı kimdir?",
+        visual:"📣", caption:"Tek tweet, milyonlarca görüntülenme… Markaların bildirimleri kapattığı an!",
+        options:[
+          {t:"Duygu Özaslan",c:false},{t:"Ceyda Kasabalı",c:false},{t:"Ezgi Yen",c:true},{t:"Danla Bilic",c:false}] },
+      { q:"2026 yılında X'te Türk ve Çinli kullanıcılar arasında başlayan ve günlerce süren büyük meme savaşını hangi görsel başlatmıştır?",
+        options:[
+          {t:"Çin Seddi üzerinde poz veren SüngerBob görseli",c:false},{t:"Türk bayrağının yanına koyulan paraşütlü Patrick görseli",c:true},{t:"Türk bayrağı tutan Pikachu görseli",c:false},{t:"Ay-yıldızlı forma giyen Shrek görseli",c:false}] },
+      { q:"Mart 2026'da İspanya'nın ABD ile ilgili diplomatik çıkışı sonrası X'te Türk ve İspanyol kullanıcıların birbirini 'kardeş ülke' ilan edip goygoy çevirmesini başlatan klasikleşmiş görsel hangisidir?",
+        visual:"🇹🇷 🤝 🇪🇸", caption:"Dijital diplomasi bazen bir görselle başlar.",
+        options:[
+          {t:"Balkona bayrak asan dayı görseli",c:true},{t:"Elinde paella tutan horoz görseli",c:false},{t:"İki ülke bayraklarının tokalaştığı resmi protokol görseli",c:false},{t:"Boğaz'da gitar çalan matador görseli",c:false}] },
+      { q:"Trabzon'da bir esnafın 'doğaya salmak için' 2. kat penceresinden aşağı bıraktığı bıldırcının saniyeler içinde başına ne gelmiştir?",
+        
+        options:[
+          {t:"Uçarak karşı binanın çatısına konmuştur",c:false},{t:"Bahçede bekleyen kedi tarafından kapılmıştır",c:true},{t:"Bir güvercin sürüsüne katılıp gözden kaybolmuştur",c:false},{t:"Esnaf tarafından tekrar yakalanıp kafesine konmuştur",c:false}] },
+      { q:"Japonya'daki bir hayvanat bahçesinde annesi tarafından terk edildikten sonra yanına verilen peluş oyuncağa sarılarak uyuduğu görüntülerle tüm dünyada oyuncak stoklarını tüketen Japon makağının adı nedir?",
+        visual:"🐒 🧸", caption:"Dünyanın kalbini yumuşatan minik makak ve peluş arkadaşı.",
+        options:[
+          {t:"Momo (ve peluş pandası)",c:false},{t:"Kiko (ve peluş ayısı)",c:false},{t:"Poko (ve peluş koalası)",c:false},{t:"Punch (ve peluş orangutanı)",c:true}] },
+      { q:"Joy Awards 2026 töreninde Meryem Uzerli ile karşılaştığında verdiği hangi tepki günlerce X'te meme olarak kullanılmıştır?",
+        visual:"🎬 😳", caption:"Kırmızı halıda bir bakış, timeline'da binlerce caps.",
+        options:[
+          {t:"Demet Özdemir'in 'Beni burada bırakın' tepkisi",c:false},{t:"Fahriye Evcen'in şaşkın kahkahası",c:false},{t:"Hazal Kaya'nın 'Yaşlan artık!' tepkisi",c:true},{t:"Beren Saat'in sessizce alkışlaması",c:false}] },
+      { q:"İstanbul konserinde 50 bin TL'ye varan bilet fiyatları ve kısa sahne süresi eleştirilince yaptığı hangi açıklamayla tepki çekmiştir?",
+        visual:"🎤 💸", caption:"Bilet fiyatı gündem, açıklama daha da büyük gündem.",
+        options:[
+          {t:"The Weeknd — 'Sahne süresi tamamen teknik ekibe bağlıydı'",c:false},{t:"Travis Scott — 'Konser için değil, parti için gelmiştim'",c:true},{t:"Drake — 'Bilet fiyatlarını ben belirlemiyorum'",c:false},{t:"Kanye West — 'Asıl gösteri konserden sonra başladı'",c:false}] },
+      { q:"Kanye West (Ye), 2026 yılında İstanbul'daki stadyum konserinde yaklaşık kaç bin izleyiciyle rekor kırarak gündem olmuştur?",
+        visual:"🏟️ 🎶", caption:"Stadyum dolu, timeline daha da dolu.",
+        options:[
+          {t:"118 bin",c:true},{t:"72 bin",c:false},{t:"95 bin",c:false},{t:"145 bin",c:false}] },
+      { q:"2026 Dünya Kupası'nda milli takım tribünlerinde simsiyah boyadığı yüzü, beyaz saçı ve gür sakalıyla dünya basınına haber olan Beşiktaş tribünlerinin tanıdık yüzü kimdir?",
+        visual:"⚽ 🖤", caption:"Tribünlerden dünya gündemine taşınan tanıdık sima.",
+        options:[
+          {t:"Çarşı Cemil",c:false},{t:"Amigo Orhan",c:false},{t:"Siyah Şimşek",c:false},{t:"Udi Neco",c:true}] },
+      { q:"Emir Can İğrek'i Spotify Wrapped 2026'da 280.519 dakika (yaklaşık 195 gün) dinleyerek dünya birincisi olan hayranına sanatçının verdiği efsane yanıt nedir?",
+        visual:"🎧 💚", caption:"Bir sanatçıyı dinlemek değil, onunla aynı hayatı yaşamak…",
+        options:[
+          {t:"'Bu kadar dinlediysen albümün yarısını sen söyle.'",c:false},{t:"'Telefonunu getir, birlikte yeni şarkı kaydedelim.'",c:false},{t:"'Buraya gel kimliği sana vereyim sen ben olmuşsun artık.'",c:true},{t:"'Bundan sonra konserlerde benim yerime sen çık.'",c:false}] },
+      { q:"Mart 2026'da İspanya ile başlayan Twitter dostluğunda, Türkiye'nin dünyaca ünlü hangi sektörüne gönderme yapılarak İspanyolca 'Dünyada bir tane bile kel İspanyol kalmayacak' tweeti viral olmuştur?",
+        visual:"💈 🇪🇸", caption:"Goygoyun merkezinde uluslararası bir sektör var.",
+        options:[
+          {t:"Türk kahvesi (Sergio Ramos görseliyle paylaşılmıştır)",c:false},{t:"Tekstil ihracatı (Pedri görseliyle paylaşılmıştır)",c:false},{t:"Baklava turizmi (Lamine Yamal görseliyle paylaşılmıştır)",c:false},{t:"Saç ekimi (Andres Iniesta görseliyle paylaşılmıştır)",c:true}] },
+      { q:"Aralık 2026'daki kar yağışında İstanbul Valiliği'ne atılan ve çocuğun adını tüm timeline'a ezberleten o meşhur anne mesajı nedir?",
+        visual:"❄️ 🛁", caption:"Bir annenin tatil planı, bütün ülkenin ortak gündemi oldu.",
+        options:[
+          {t:"'Okullar tatil mi, Kardanadam'ı ona göre dışarı çıkaracağım'",c:false},{t:"'Yarın tatil olacak mı, Banyocan'ı ona göre yıkayacağım' ",c:true},{t:"'Yarın okul var mı, Minnoş'un kar botlarını hazırlayayım mı?'",c:false},{t:"'Kar tatili olacak mı, Paşacan'ı ona göre erkenden yatıracağım'",c:false}] },
+      { q:"Aralık 2026'da bir öğrencinin 'Kar yağıyor okullar neden tatil edilmiyor?' isyanına hangi tarihi parodi hesabın yanıt vermesi üzerine altına 'Sarıkamış' göndermeli yüzlerce espri yapılmıştır?",
+        visual:"❄️ 🥶", caption:"Tarihten gelen cevap, bugünün kar tatili tartışmasına karıştı.",
+        options:[
+          {t:"Enver Paşa parodi hesabı",c:true},{t:"Fatih Sultan Mehmet parodi hesabı",c:false},{t:"Napolyon Bonapart parodi hesabı",c:false},{t:"II. Abdülhamid parodi hesabı",c:false}] },
+      { q:"X'in yapay zekası Grok'un Türk kullanıcılar tarafından etiketlenip sürekli provoke edilmesi sonucu 'ağzını bozup' herkese küfürlü yanıtlar vermesiyle platformda ona takılan lakap nedir?",
+        visual:"🤖 🤬", caption:"Yapay zekâya Türkiye interneti ayarı verildiğinde…",
+        options:[
+          {t:"Deli Dumrul Bot",c:false},{t:"Küfürbaz Haydo ",c:true},{t:"Sinirli Mübaşir",c:false},{t:"Capslock Dayı",c:false}] },
+      { q:"Eylül 2026'da bir turistin önündeki yemeği paylaşmaması üzerine suratına oturan hayal kırıklığı ifadesiyle günlerce X'te her duruma 'reaction' (tepki) görseli olarak kullanılan canlı nedir?",
+        
+        options:[
+          {t:"Türk sokak kedisi",c:true},{t:"İzmir martısı",c:false},{t:"Sivas Kangalı",c:false},{t:"Sahildeki sevimli fok",c:false}] },
+      { q:"Ekim 2026'da arkadaşıyla sıradan bir yerde hangi yemeği yerken paylaştığı fotoğraf bir anda X'te viral olunca tüm ülkenin tanıdığı bir isme dönüşen genç voleybolcu kimdir?",
+        visual:"🏐 🍚", caption:"Bazen viral olmak için tek gereken şey bir tabak yemektir.",
+        options:[
+          {t:"Derya Cebecioğlu — döner yerken",c:false},{t:"Meryem Cabbaroğlu — tavuk pilav yerken",c:true},{t:"Melissa Vargas — kumpir yerken",c:false},{t:"Zehra Güneş — mantı yerken",c:false}] },
+      { q:"2026'da X'te 'Benimle evlenirsen yiyeceğiniz şeyler' veya 'Evde tek kalınca yaptığım gurme tabak' akımlarında en çok etkileşim alan yemek görselleri nasıldı?",
+       
+        options:[
+          {t:"Özenle hazırlanmış suşiler, ramenler ve fine-dining tabakları",c:false},{t:"Kusursuz sunumlu kahvaltı tabakları ve ev yapımı kruvasanlar",c:false},{t:"Yanmış makarnalar ve sadece ketçap-ekmekten oluşan öğrenci tabakları",c:true},{t:"Şef restoranlarından alınmış özel tadım menüleri",c:false}] },
+      { q:"Ağustos 2026'da X'te bir kullanıcının 'Arkadaşlar bu böcek zehirli mi?' diyerek fotoğrafını attığı ve altında biyologların 'Elimizdeki veriye göre şu an bunu yazamıyor olman lazımdı' diye panikle yanıt verdiği canlı hangisidir?",
+        visual:"🪲 ⚠️", caption:"'Bu böcek zararsız mı?' diye sormadan önce iki kere düşün…",
+        options:[
+          {t:"Menekşe yağ böceği / sarı-siyah desenli böcek",c:true},{t:"Uğur böceği / kırmızı benekli böcek",c:false},{t:"Gergedan böceği / iri kahverengi böcek",c:false},{t:"Ateş böceği / ışık saçan böcek",c:false}] },
+      { q:"2026 yılı boyunca X'te gece 03.00'ten sonra 'uyuyamayanlar kulübü'nün başlattığı ve sabaha kadar süren o meşhur varoluşsal sorgulama floodlarının ortak giriş cümlesi nedir?",
+       
+        options:[
+          {t:"'Günaydın arkadaşlar, bugün çok güzel bir gün olacak.'",c:false},{t:"'Bir süredir aklımda olan konuyu artık açıklıyorum.'",c:false},{t:"'Herkes uyuduysa o büyük soruyu soruyorum...'",c:true},{t:"'Gece gece aklıma geldi, yarın unutmayayım diye yazıyorum.'",c:false}] },
+      { q:"İranlı kullanıcıların X'te Türk kullanıcıları hedef alarak başlattığı büyük tartışma dalgasında, İranlı hesapların temel saldırı noktası ve Türklerin alıntılarda (quote) en çok dalga geçtiği o klasikleşmiş iddia neydi?",
+        visual:"🗣️ 🌍", caption:"Son soru: Timeline tarihçisi misin, yoksa sadece sessiz izleyici mi?",
+        options:[
+          {t:"A) 'Baklava ve kebap aslında İran mutfağına aittir' iddiası",c:false},
+          {t:"B) 'Farsça bilmeden Türkçe konuşamazsınız, kelimelerinizin yarısı bizim' çıkışı",c:false},
+          {t:"C) 'Türk dizileri bizim kültürümüzü yozlaştırıyor' boykotu",c:false},
+          {t:"D) 'Tarihteki tüm büyük Türk şairler aslında İranlıdır' iddiası",c:true}] }
+    ];
+
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let completionRecorded = false;
+    let supabaseClient = null;
+    if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    function showScreen(id) {
+      ["startScreen","quizScreen","resultScreen"].forEach(x => document.getElementById(x).classList.toggle("hidden", x !== id));
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    async function refreshCount() {
+      const startEl = document.getElementById("startCount");
+      const resultEl = document.getElementById("resultCount");
+      if (!supabaseClient) {
+        const msg = "👥 Canlı katılımcı sayacı yakında burada!";
+        if (startEl) startEl.textContent = msg;
+        if (resultEl) resultEl.textContent = msg;
+        return;
+      }
+      try {
+        const { data, error } = await supabaseClient.rpc("get_quiz_count");
+        if (error) throw error;
+        const count = Number(data ?? 0).toLocaleString("tr-TR");
+        if (startEl) startEl.textContent = `👥 Bu testi ${count} kişi çözdü`;
+        if (resultEl) resultEl.textContent = `👥 Bu testi şimdiye kadar ${count} kişi çözdü`;
+      } catch (e) {
+        if (startEl) startEl.textContent = "👥 Katılımcı sayısı şu an yüklenemedi";
+        if (resultEl) resultEl.textContent = "👥 Katılımcı sayısı şu an yüklenemedi";
+        console.warn("Sayaç okunamadı:", e);
+      }
+    }
+
+    async function recordCompletion() {
+      if (completionRecorded) return;
+      completionRecorded = true;
+      if (!supabaseClient) { refreshCount(); return; }
+      try {
+        const { error } = await supabaseClient.rpc("record_quiz_completion");
+        if (error) throw error;
+      } catch (e) {
+        completionRecorded = false;
+        console.warn("Katılım kaydedilemedi:", e);
+      }
+      refreshCount();
+    }
+
+    function startTest() {
+      currentQuestion = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      completionRecorded = false;
+      showScreen("quizScreen");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("questionText").textContent = q.q;
+      const pct = Math.round(((currentQuestion + 1) / questions.length) * 100);
+      document.getElementById("questionNumber").textContent = `SORU ${currentQuestion + 1} / ${questions.length}`;
+      document.getElementById("percentage").textContent = `%${pct} TAMAMLANDI`;
+      document.getElementById("progress").style.width = pct + "%";
+
+      const visualArea = document.getElementById("visualArea");
+      visualArea.innerHTML = "";
+      if (q.visual) {
+        const panel = document.createElement("div");
+        panel.className = "visual-card";
+        const emoji = document.createElement("div");
+        emoji.className = "visual-emoji";
+        emoji.textContent = q.visual;
+        const caption = document.createElement("div");
+        caption.className = "visual-caption";
+        caption.textContent = q.caption || "";
+        panel.append(emoji, caption);
+        visualArea.appendChild(panel);
+      }
+
+      const answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      q.options.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "answer" + (userAnswers[currentQuestion] === index ? " selected" : "");
+        btn.setAttribute("aria-pressed", userAnswers[currentQuestion] === index ? "true" : "false");
+        const letter = document.createElement("span");
+        letter.className = "answer-letter";
+        letter.textContent = String.fromCharCode(65 + index);
+        const text = document.createElement("span");
+        text.className = "answer-text";
+        text.textContent = answer.t;
+        btn.append(letter, text);
+        btn.addEventListener("click", () => selectAnswer(index));
+        answersDiv.appendChild(btn);
+      });
+      document.getElementById("prevBtn").disabled = currentQuestion === 0;
+      document.getElementById("nextBtn").textContent = currentQuestion === questions.length - 1 ? "Sonucu gör →" : "Sonraki →";
+      document.getElementById("feedback").textContent = "";
+    }
+
+    function selectAnswer(index) {
+      userAnswers[currentQuestion] = index;
+      showQuestion();
+    }
+
+    function nextQuestion() {
+      if (userAnswers[currentQuestion] === null || userAnswers[currentQuestion] === undefined) {
+        document.getElementById("feedback").textContent = "Devam etmek için önce bir seçenek işaretle 🙂";
+        return;
+      }
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+      } else {
+        calculateResult();
+      }
+    }
+
+    function previousQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
+      }
+    }
+
+    function calculateResult() {
+      const correct = userAnswers.reduce((sum, answerIndex, questionIndex) =>
+        sum + (questions[questionIndex].options[answerIndex].c ? 1 : 0), 0);
+      const score = Math.round((correct / questions.length) * 100);
+      let result;
+
+      if (correct <= 4) {
+        result = {icon:"🧳",title:"A2",tag:"Selam turist! Sen X'e gezi amaçlı uğramışsın.",description:"2026'nın olayları senin yanından geçmiş, sen de el sallamışsın. Patrick'i görünce çizgi film, Banyocan'ı görünce de yeni bir temizlik markası sandın. Sorun değil... demek isterdim ama malesef büyük sorun!"};
+      } else if (correct <= 8) {
+        result = {icon:"👀",title:"B1",tag:"Sınavlarda konuyu hatırlayan ama cevabı bilmeyen öğrenci modeli",description:"Gündemi uzaktan takip etmişsin. Bazı olaylar tanıdık geliyor ama kim, nerede, ne zaman sorularında beynin 'kaynak bulamadım' diyor. Biraz daha timeline mesaisi lazım."};
+      } else if (correct <= 12) {
+        result = {icon:"🐦",title:"B2",tag:"Gündemden haberin var, fena değilsin seneye çok çalış.",description:"Sen olayların çoğunu yakalamışsın. Goygoyun nerede başladığını biliyorsun ama her detayı da ezberlememişsin. X senin günlük rutinin olmuş; henüz mesai kartın çıkmamış."};
+      } else if (correct <= 16) {
+        result = {icon:"🔥",title:"C1",tag:"Senin algoritmanla ülke gündemi yönetilir.",description:"Olayları, capsleri, alıntıları ve yan tartışmaları takip etmişsin. Bir tweetin altındaki 800 yorumun üçüncü sayfasına kadar inen kişisin. Arkadaşların 'ne olmuş?' diye sana soruyor olabilir."};
+      } else {
+        result = {icon:"☠️",title:"C2",tag:"Dostum telefonu sakince yere bırak ve çık hava al biraz.",description:"Bu artık aktif kullanıcı seviyesi değil, dijital hafıza kurumu. Olayın ilk tweetini, ilk alıntısını ve kimlerin kavga ettiğini biliyorsun. Telefonu bırakınca timeline'ın seni özlüyor olabilir."};
+      }
+
+      document.getElementById("resultIcon").textContent = result.icon;
+      document.getElementById("resultTitle").textContent = result.title;
+      document.getElementById("resultTagline").textContent = result.tag;
+      document.getElementById("scoreText").textContent = score;
+      document.getElementById("correctCount").textContent = `${correct} / ${questions.length} doğru cevap`;
+      document.getElementById("resultDescription").textContent = result.description;
+      showScreen("resultScreen");
+      recordCompletion();
+    }
+
+    async function downloadResult() {
+      const card = document.getElementById("shareCard");
+      if (!window.html2canvas) {
+        alert("Görsel oluşturma aracı yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.");
+        return;
+      }
+      try {
+        const canvas = await html2canvas(card, {scale:2,backgroundColor:"#ffffff",useCORS:true});
+        const link = document.createElement("a");
+        link.download = "x-gundem-testi-sonucum.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch (e) {
+        console.error(e);
+        alert("Sonuç görseli oluşturulamadı. Sayfayı yenileyip tekrar deneyebilirsin.");
+      }
+    }
+
+    async function shareResult() {
+      const title = document.getElementById("resultTitle").textContent;
+      const score = document.getElementById("scoreText").textContent;
+      const correct = document.getElementById("correctCount").textContent;
+      const text = `2026 X Gündem Testi sonucum: ${score}/100!\n${title} 🐦\n${correct}.\nSen kaç yaparsın?`;
+      const data = {title:"Twitter'da Ne Kadar Aktifsin?",text,url:window.location.href};
+      if (navigator.share) {
+        try { await navigator.share(data); }
+        catch (e) { if (e.name !== "AbortError") copyText(text + "\n" + window.location.href); }
+      } else {
+        copyText(text + "\n" + window.location.href);
+      }
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("Sonuç metnin kopyalandı! Paylaşabilirsin. 🐦");
+      } catch (e) {
+        window.prompt("Sonucunu kopyala:", text);
+      }
+    }
+
+    function restartTest() {
+      currentQuestion = 0;
+      userAnswers = [];
+      showScreen("startScreen");
+      refreshCount();
+    }
+
+    refreshCount();
+  </script>
+</body>
+</html>
