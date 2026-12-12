@@ -59,6 +59,24 @@
       padding:16px; border-radius:18px; background:linear-gradient(120deg,#e8f5fd,#f7fbff); border:1px solid #d9efff; }
     .visual-emoji { font-size:54px; line-height:1; filter:drop-shadow(0 5px 4px rgba(0,0,0,.08)); }
     .visual-caption { color:#35617d; font-size:12px; font-weight:700; line-height:1.5; max-width:230px; }
+    /* Soru görseli (tweet SS'i veya caps) için kutu düzeni */
+    .visual-card.has-image {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .visual-image {
+      max-width: 100%;
+      max-height: 280px;      /* Çok uzun ekran görüntülerinin sayfayı taşmasını önler */
+      object-fit: contain;    /* Resmi kırpmadan tam halini gösterir */
+      border-radius: 12px;
+      display: block;
+    }
+
+    .visual-card.has-image .visual-caption {
+      max-width: 100%;
+      text-align: center;
+    }
     .answers { display:grid; gap:10px; }
     .answer { display:flex; align-items:flex-start; gap:12px; width:100%; min-height:57px; text-align:left; padding:15px;
       background:#fff; border:1.5px solid var(--line); border-radius:15px; color:var(--ink); cursor:pointer;
@@ -70,6 +88,23 @@
       background:#f0f3f5; color:#536471; font-size:12px; font-weight:900; }
     .answer.selected .answer-letter { background:var(--blue); color:#fff; }
     .answer-text { padding-top:3px; }
+    /* Resimli şıklar için 2x2 ızgara düzeni ve resim boyutlandırması */
+    .answers.grid-mode {
+       grid-template-columns: repeat(2, 1fr);
+       gap: 12px;
+    }
+    .answer.img-answer {
+       flex-direction: column;
+       padding: 10px;
+    }
+     .answer.img-answer img {
+       width: 100%;
+       height: auto;
+       max-height: 220px;
+       object-fit: contain;
+       border-radius: 10px;
+       display: block;
+    }
     .nav-row { display:flex; justify-content:space-between; gap:12px; margin-top:24px; }
     .nav-row button { min-width:120px; }
     .feedback { min-height:21px; margin-top:12px; color:var(--red); font-size:12px; font-weight:700; }
@@ -188,17 +223,17 @@
           {t:"Duygu Özaslan",c:false},{t:"Ceyda Kasabalı",c:false},{t:"Ezgi Yen",c:true},{t:"Danla Bilic",c:false}] },
       { q:"2026 yılında X'te Türk ve Çinli kullanıcılar arasında başlayan ve günlerce süren büyük meme savaşını hangi görsel başlatmıştır?",
         options:[
-          {t:"Çin Seddi üzerinde poz veren SüngerBob görseli",c:false},{t:"Türk bayrağının yanına koyulan paraşütlü Patrick görseli",c:true},{t:"Türk bayrağı tutan Pikachu görseli",c:false},{t:"Ay-yıldızlı forma giyen Shrek görseli",c:false}] },
+          {img:"images/cinseddi.jpg",c:false},{img:"images/süngerbob.jpg",c:true},{img:"images/çinlikedi.jpg",c:false},{img:"images/temu.jpg",c:false}] },
       { q:"Mart 2026'da İspanya'nın ABD ile ilgili diplomatik çıkışı sonrası X'te Türk ve İspanyol kullanıcıların birbirini 'kardeş ülke' ilan edip goygoy çevirmesini başlatan klasikleşmiş görsel hangisidir?",
         visual:"🇹🇷 🤝 🇪🇸", caption:"Dijital diplomasi bazen bir görselle başlar.",
         options:[
-          {t:"Balkona bayrak asan dayı görseli",c:true},{t:"Elinde paella tutan horoz görseli",c:false},{t:"İki ülke bayraklarının tokalaştığı resmi protokol görseli",c:false},{t:"Boğaz'da gitar çalan matador görseli",c:false}] },
+          {img:"images/bayrakasandayi.jpg",c:true},{img:"images/bogazdakikurtboga.jpg",c:false},{img:"images/tokalasanbayraklar.jpg",c:false},{img:"images/matador.jpg",c:false}] },
       { q:"Trabzon'da bir esnafın 'doğaya salmak için' 2. kat penceresinden aşağı bıraktığı bıldırcının saniyeler içinde başına ne gelmiştir?",
         
         options:[
           {t:"Uçarak karşı binanın çatısına konmuştur",c:false},{t:"Bahçede bekleyen kedi tarafından kapılmıştır",c:true},{t:"Bir güvercin sürüsüne katılıp gözden kaybolmuştur",c:false},{t:"Esnaf tarafından tekrar yakalanıp kafesine konmuştur",c:false}] },
       { q:"Japonya'daki bir hayvanat bahçesinde annesi tarafından terk edildikten sonra yanına verilen peluş oyuncağa sarılarak uyuduğu görüntülerle tüm dünyada oyuncak stoklarını tüketen Japon makağının adı nedir?",
-        visual:"🐒 🧸", caption:"Dünyanın kalbini yumuşatan minik makak ve peluş arkadaşı.",
+        visualImg:"images/punch.jpg", 
         options:[
           {t:"Momo (ve peluş pandası)",c:false},{t:"Kiko (ve peluş ayısı)",c:false},{t:"Poko (ve peluş koalası)",c:false},{t:"Punch (ve peluş orangutanı)",c:true}] },
       { q:"Joy Awards 2026 töreninde Meryem Uzerli ile karşılaştığında verdiği hangi tepki günlerce X'te meme olarak kullanılmıştır?",
@@ -214,7 +249,7 @@
         options:[
           {t:"118 bin",c:true},{t:"72 bin",c:false},{t:"95 bin",c:false},{t:"145 bin",c:false}] },
       { q:"2026 Dünya Kupası'nda milli takım tribünlerinde simsiyah boyadığı yüzü, beyaz saçı ve gür sakalıyla dünya basınına haber olan Beşiktaş tribünlerinin tanıdık yüzü kimdir?",
-        visual:"⚽ 🖤", caption:"Tribünlerden dünya gündemine taşınan tanıdık sima.",
+        visualImg:"images/udineco.jpg", caption:"Tribünlerden dünya gündemine taşınan tanıdık sima.",
         options:[
           {t:"Çarşı Cemil",c:false},{t:"Amigo Orhan",c:false},{t:"Siyah Şimşek",c:false},{t:"Udi Neco",c:true}] },
       { q:"Emir Can İğrek'i Spotify Wrapped 2026'da 280.519 dakika (yaklaşık 195 gün) dinleyerek dünya birincisi olan hayranına sanatçının verdiği efsane yanıt nedir?",
@@ -224,7 +259,7 @@
       { q:"Mart 2026'da İspanya ile başlayan Twitter dostluğunda, Türkiye'nin dünyaca ünlü hangi sektörüne gönderme yapılarak İspanyolca 'Dünyada bir tane bile kel İspanyol kalmayacak' tweeti viral olmuştur?",
         visual:"💈 🇪🇸", caption:"Goygoyun merkezinde uluslararası bir sektör var.",
         options:[
-          {t:"Türk kahvesi (Sergio Ramos görseliyle paylaşılmıştır)",c:false},{t:"Tekstil ihracatı (Pedri görseliyle paylaşılmıştır)",c:false},{t:"Baklava turizmi (Lamine Yamal görseliyle paylaşılmıştır)",c:false},{t:"Saç ekimi (Andres Iniesta görseliyle paylaşılmıştır)",c:true}] },
+          {img:"images/sergioramos.jpg",c:false},{img:"images/pedri.jpg",c:false},{img:"images/lamineyamal.jpg",c:false},{img:"images/andresiniesta.jpg",c:true}] },
       { q:"Aralık 2026'daki kar yağışında İstanbul Valiliği'ne atılan ve çocuğun adını tüm timeline'a ezberleten o meşhur anne mesajı nedir?",
         visual:"❄️ 🛁", caption:"Bir annenin tatil planı, bütün ülkenin ortak gündemi oldu.",
         options:[
@@ -331,7 +366,7 @@
       document.getElementById("percentage").textContent = `%${pct} TAMAMLANDI`;
       document.getElementById("progress").style.width = pct + "%";
 
-      const visualArea = document.getElementById("visualArea");
+      /*const visualArea = document.getElementById("visualArea");
       visualArea.innerHTML = "";
       if (q.visual) {
         const panel = document.createElement("div");
@@ -344,9 +379,41 @@
         caption.textContent = q.caption || "";
         panel.append(emoji, caption);
         visualArea.appendChild(panel);
+      }*/
+       const visualArea = document.getElementById("visualArea");
+      visualArea.innerHTML = "";
+
+      if (q.visual || q.visualImg) {
+        const panel = document.createElement("div");
+        panel.className = "visual-card";
+
+        if (q.visualImg) {
+          // Eğer soruda gerçek resim varsa:
+          panel.classList.add("has-image");
+          const img = document.createElement("img");
+          img.className = "visual-image";
+          img.src = q.visualImg;
+          img.alt = q.caption || "Soru görseli";
+          panel.appendChild(img);
+        } else {
+          // Eğer soruda emoji varsa (eski sistem):
+          const emoji = document.createElement("div");
+          emoji.className = "visual-emoji";
+          emoji.textContent = q.visual;
+          panel.appendChild(emoji);
+        }
+
+        if (q.caption) {
+          const caption = document.createElement("div");
+          caption.className = "visual-caption";
+          caption.textContent = q.caption;
+          panel.appendChild(caption);
+        }
+
+        visualArea.appendChild(panel);
       }
 
-      const answersDiv = document.getElementById("answers");
+      /*const answersDiv = document.getElementById("answers");
       answersDiv.innerHTML = "";
       q.options.forEach((answer, index) => {
         const btn = document.createElement("button");
@@ -360,6 +427,41 @@
         text.className = "answer-text";
         text.textContent = answer.t;
         btn.append(letter, text);
+        btn.addEventListener("click", () => selectAnswer(index));
+        answersDiv.appendChild(btn);
+      }); */
+      const answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+
+      // Bu sorunun şıklarında resim varsa 2x2 grid modunu aç, yoksa kapat
+      const hasImages = q.options.some(opt => opt.img);
+      answersDiv.classList.toggle("grid-mode", hasImages);
+
+      q.options.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "answer" + (userAnswers[currentQuestion] === index ? " selected" : "");
+        btn.setAttribute("aria-pressed", userAnswers[currentQuestion] === index ? "true" : "false");
+
+        const letter = document.createElement("span");
+        letter.className = "answer-letter";
+        letter.textContent = String.fromCharCode(65 + index);
+
+        if (answer.img) {
+          // Şık resimli ise:
+          btn.classList.add("img-answer");
+          const img = document.createElement("img");
+          img.src = answer.img;
+          img.alt = `Seçenek ${String.fromCharCode(65 + index)}`;
+          btn.append(letter, img);
+        } else {
+          // Şık yazılı ise (eski sistem):
+          const text = document.createElement("span");
+          text.className = "answer-text";
+          text.textContent = answer.t;
+          btn.append(letter, text);
+        }
+
         btn.addEventListener("click", () => selectAnswer(index));
         answersDiv.appendChild(btn);
       });
@@ -399,13 +501,13 @@
       const score = Math.round((correct / questions.length) * 100);
       let result;
 
-      if (correct <= 4) {
+      if (correct <= 5) {
         result = {icon:"🧳",title:"A2",tag:"Selam turist! Sen X'e gezi amaçlı uğramışsın.",description:"2026'nın olayları senin yanından geçmiş, sen de el sallamışsın. Patrick'i görünce çizgi film, Banyocan'ı görünce de yeni bir temizlik markası sandın. Sorun değil... demek isterdim ama malesef büyük sorun!"};
-      } else if (correct <= 8) {
+      } else if (correct <= 10) {
         result = {icon:"👀",title:"B1",tag:"Sınavlarda konuyu hatırlayan ama cevabı bilmeyen öğrenci modeli",description:"Gündemi uzaktan takip etmişsin. Bazı olaylar tanıdık geliyor ama kim, nerede, ne zaman sorularında beynin 'kaynak bulamadım' diyor. Biraz daha timeline mesaisi lazım."};
-      } else if (correct <= 12) {
+      } else if (correct <= 14) {
         result = {icon:"🐦",title:"B2",tag:"Gündemden haberin var, fena değilsin seneye çok çalış.",description:"Sen olayların çoğunu yakalamışsın. Goygoyun nerede başladığını biliyorsun ama her detayı da ezberlememişsin. X senin günlük rutinin olmuş; henüz mesai kartın çıkmamış."};
-      } else if (correct <= 16) {
+      } else if (correct <= 18) {
         result = {icon:"🔥",title:"C1",tag:"Senin algoritmanla ülke gündemi yönetilir.",description:"Olayları, capsleri, alıntıları ve yan tartışmaları takip etmişsin. Bir tweetin altındaki 800 yorumun üçüncü sayfasına kadar inen kişisin. Arkadaşların 'ne olmuş?' diye sana soruyor olabilir."};
       } else {
         result = {icon:"☠️",title:"C2",tag:"Dostum telefonu sakince yere bırak ve çık hava al biraz.",description:"Bu artık aktif kullanıcı seviyesi değil, dijital hafıza kurumu. Olayın ilk tweetini, ilk alıntısını ve kimlerin kavga ettiğini biliyorsun. Telefonu bırakınca timeline'ın seni özlüyor olabilir."};
